@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: apniva
+      POSTGRES_PASSWORD: apniva
+      POSTGRES_DB: apniva
+    ports:
+      - "5432:5432"
+    volumes:
+      - apniva_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apniva -d apniva"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - apniva_redis:/data
+
+volumes:
+  apniva_pg:
+  apniva_redis:

@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #1f2937;
+  background: #f7f9fc;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(255, 140, 0, 0.14), transparent 55%),
+    radial-gradient(700px 380px at -10% 0%, rgba(23, 54, 93, 0.08), transparent 50%),
+    #f7f9fc;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #ffe1bf;
+}

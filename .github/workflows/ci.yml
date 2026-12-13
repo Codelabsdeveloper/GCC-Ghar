@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: apniva
+          POSTGRES_PASSWORD: apniva
+          POSTGRES_DB: apniva
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U apniva -d apniva"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://apniva:apniva@localhost:5432/apniva?schema=public
+      NODE_ENV: development
+      JWT_ACCESS_SECRET: ci-access-secret-must-be-long-enough-32
+      JWT_REFRESH_SECRET: ci-refresh-secret-must-be-long-enough-32
+      OTP_PEPPER: ci-otp-pepper-must-be-long-enough-32
+      OTP_DEV_EXPOSE: "true"
+      ENCRYPTION_KEY: ci-encryption-key-16b
+      ADMIN_EMAIL: admin@apniva.local
+      ADMIN_PASSWORD: CiAdminPassword123
+      ADMIN_NAME: CI Admin
+      SEED_DEMO: "true"
+      DEMO_PASSWORD: DemoPassword123
+      WEB_ORIGIN: http://localhost:3000
+      API_PORT: 4000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build -w @apniva/web
+      - run: npm run db:deploy
+      - run: npm run db:seed
+      - run: npm run build -w @apniva/api
+      - name: API health
+        run: |
+          node apps/api/dist/main.js &
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:4000/api/v1/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1

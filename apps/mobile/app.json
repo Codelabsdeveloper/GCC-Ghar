@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "APNIVA",
+    "slug": "apniva",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.apniva.app" },
+    "android": { "package": "com.apniva.app" },
+    "extra": { "apiUrl": "http://localhost:4000/api/v1" }
+  }
+}

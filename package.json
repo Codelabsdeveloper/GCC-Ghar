@@ -1,0 +1,29 @@
+{
+  "name": "apniva",
+  "private": true,
+  "version": "0.1.0",
+  "description": "APNIVA — home and family assistance for people living away from home.",
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @apniva/shared && npm run build -w @apniva/api && npm run build -w @apniva/web",
+    "dev": "npm run build -w @apniva/shared && concurrently -n api,web -c blue,green \"npm run dev -w @apniva/api\" \"npm run dev -w @apniva/web\"",
+    "test": "npm run build -w @apniva/shared && npm run test -w @apniva/shared && npm run test -w @apniva/api",
+    "typecheck": "npm run build -w @apniva/shared && npm run typecheck -w @apniva/api && npm run typecheck -w @apniva/web",
+    "db:generate": "npm run generate -w @apniva/database",
+    "db:migrate": "npm run migrate -w @apniva/database",
+    "db:deploy": "npm run deploy -w @apniva/database",
+    "db:seed": "npm run build -w @apniva/shared && npm run seed -w @apniva/database",
+    "db:diff": "npm run diff -w @apniva/database"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "embedded-postgres": "^19.0.0-beta.20"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules
+.git
+.next
+dist
+uploads
+.env
+.env.local
+.admin-bootstrap.txt
+coverage
+**/*.tsbuildinfo
+apps/mobile/node_modules
+apps/mobile/.expo
